@@ -1,3 +1,9 @@
+## [1.9.1-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.1-dev.1...v1.9.1-dev.2) (2026-12-12)
+
+### 🔧 Improvements
+
+* **百度地图:** 优化运行时配置及反射调用 ([050cf64](https://github.com/sjshb57/Morphe-Patches/commit/050cf6407037d8f0008da2dabc732da91d294e56))
+
 ## [1.9.1-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0...v1.9.1-dev.1) (2026-12-12)
 
 ### 🔧 Improvements

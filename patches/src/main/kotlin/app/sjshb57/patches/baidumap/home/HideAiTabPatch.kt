@@ -85,12 +85,13 @@ val hideAiTabPatch = patch(
             panelInstructions[it].opcode == Opcode.INVOKE_VIRTUAL && panelInstructions.referenceAt(it) == config
         }
         val panelResult = panelInstructions[configCall + 1]
+        val panelResultRegister = panelResult.registersUsed.single()
         val panelBranch = panelInstructions[configCall + 3] as BuilderOffsetInstruction
         val panelHidden = panelBranch.target.location.index
         check(panelResult.opcode == Opcode.MOVE_RESULT && panelBranch.opcode == Opcode.IF_EQZ &&
-            panelBranch.registersUsed.single() == panelResult.registersUsed.single() &&
+            panelBranch.registersUsed.single() == panelResultRegister &&
             panelInstructions[configCall + 2].opcode == Opcode.CONST_16 &&
-            panelInstructions[configCall + 2].registersUsed.single() != panelResult.registersUsed.single() &&
+            panelInstructions[configCall + 2].registersUsed.single() != panelResultRegister &&
             panelInstructions.referenceAt(panelHidden + 2).toString() == "$binding->newThird:Landroid/widget/FrameLayout;" &&
             panelInstructions.referenceAt(panelHidden + 3).toString() == "Landroid/view/View;->setVisibility(I)V") {
             "Unexpected secondary tab configuration flow"
@@ -101,7 +102,7 @@ val hideAiTabPatch = patch(
             panelInstructions.referenceAt(panelOverlay - 1).toString() == "$panelOwner->bindClick()V") {
             "Unexpected secondary tab binding flow"
         }
-        val panelRegister = panel.registerName(panelResult.registersUsed.single())
+        val panelRegister = panel.registerName(panelResultRegister)
         panel.addInstructions(panelOverlay, """
             invoke-virtual {p0}, $panelOwner->getAihomeBinding()$binding
             move-result-object t0

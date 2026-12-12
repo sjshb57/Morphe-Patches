@@ -10,7 +10,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class SearchDetailFilter {
-    private static final String TAG = "MorpheSearchDetailAiTab";
+    private static final String TAG = "MorpheSearchDetail";
     private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
     private SearchDetailFilter() {}

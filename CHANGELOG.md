@@ -1,3 +1,12 @@
+## [1.9.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.0...v1.9.1) (2026-12-12)
+
+### 🔧 Improvements
+
+* **百度地图:** 优化运行时配置及反射调用 ([050cf64](https://github.com/sjshb57/Morphe-Patches/commit/050cf6407037d8f0008da2dabc732da91d294e56))
+* **百度地图:** 精简公共方法及运行时扩展 ([721f01c](https://github.com/sjshb57/Morphe-Patches/commit/721f01cce40da81156f0ca900804d493e2f78975))
+* **百度地图:** 精简寄存器读取及统一日志标签 ([7cf1b51](https://github.com/sjshb57/Morphe-Patches/commit/7cf1b513c99d028680470d7e25dfa0c10ef6e65d))
+* **百度地图:** 统一 Patcher API 使用 ([b9a25ff](https://github.com/sjshb57/Morphe-Patches/commit/b9a25ffaa7119bec5882763eea7f0801157e6936))
+
 ## [1.9.1-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.1-dev.2...v1.9.1-dev.3) (2026-12-12)
 
 ### 🔧 Improvements

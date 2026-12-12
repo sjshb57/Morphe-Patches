@@ -1,7 +1,6 @@
 package app.morphe.extension.baidumap.mine;
 
 import android.util.Log;
-import app.morphe.extension.baidumap.shared.MineCardRules;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -28,6 +27,10 @@ public final class MineCardAdapter {
     private static final String BUNDLE_SUFFIX = ".bundle";
     private static final long MAX_BUNDLE_BYTES = 4L * 1024L * 1024L;
     private static final char[] HEX = "0123456789abcdef".toCharArray();
+    private static final Set<String> KNOWN_IDS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+        "banner", "goldCoin", "dxmFinance", "gold", "voice", "oldVoice",
+        "car", "carLogo", "sport", "contribution", "userOperation", "customService"
+    )));
 
     private static volatile Method getStringMethod;
     private static volatile Method putStringMethod;
@@ -131,10 +134,6 @@ public final class MineCardAdapter {
                 || "userCenter".equals(pkgName)
                 || "messageCenter".equals(pkgName)
                 || "NearbyTalosPage".equals(pkgName);
-    }
-
-    static String filterBundle(String source, List<String> hiddenIds, Set<String> hiddenFeatures) {
-        return filterBundle(null, source, hiddenIds, hiddenFeatures);
     }
 
     static String filterBundle(
@@ -292,11 +291,10 @@ public final class MineCardAdapter {
 
     private static List<String> parseHiddenIds(String csv) {
         if (csv == null || csv.isEmpty()) return Collections.emptyList();
-        Set<String> known = MineCardRules.knownIds();
         List<String> result = new ArrayList<>();
         for (String token : csv.split(",")) {
             String id = token.trim();
-            if (!id.isEmpty() && known.contains(id) && !result.contains(id)) {
+            if (!id.isEmpty() && KNOWN_IDS.contains(id) && !result.contains(id)) {
                 result.add(id);
             }
         }

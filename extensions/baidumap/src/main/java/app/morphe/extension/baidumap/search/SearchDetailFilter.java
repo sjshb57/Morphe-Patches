@@ -1,14 +1,16 @@
 package app.morphe.extension.baidumap.search;
 
 import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public final class SearchDetailAiTabFilter {
+public final class SearchDetailFilter {
     private static final String TAG = "MorpheSearchDetailAiTab";
 
-    private SearchDetailAiTabFilter() {}
+    private SearchDetailFilter() {}
 
     public static String filter(String json) {
         if (json == null || !json.contains("titleBarList")) return json;
@@ -22,7 +24,7 @@ public final class SearchDetailAiTabFilter {
             boolean hasActive = false;
             for (int i = 0; i < tabs.length(); i++) {
                 JSONObject tab = tabs.optJSONObject(i);
-                if (tab != null && isAiTab(tab)) continue;
+                if (tab != null && isAiTab(tab.optString("text"))) continue;
                 filtered.put(tabs.opt(i));
                 if (tab != null) {
                     if (fallback == null || "地点详情".equals(tab.optString("text"))) {
@@ -41,8 +43,42 @@ public final class SearchDetailAiTabFilter {
         }
     }
 
-    private static boolean isAiTab(JSONObject tab) {
-        return "问一问AI".equalsIgnoreCase(tab.optString("text").replaceAll("\\s+", ""));
+    public static List<?> filterAiTabs(List<?> tabs) {
+        return filter(tabs, true);
+    }
+
+    public static List<?> filterToolbarButtons(List<?> buttons) {
+        return filter(buttons, false);
+    }
+
+    private static List<?> filter(List<?> items, boolean tabs) {
+        if (items == null || items.isEmpty()) return items;
+        try {
+            List<Object> filtered = new ArrayList<>(items.size());
+            boolean hasRetainedItem = false;
+            for (Object item : items) {
+                if (item != null) {
+                    Object value = item.getClass().getMethod("getText").invoke(item);
+                    if (value instanceof String) {
+                        String text = ((String) value).trim();
+                        if (tabs ? isAiTab(text)
+                                : "写评论".equals(text) || "报错".equals(text)) {
+                            continue;
+                        }
+                    }
+                    hasRetainedItem = true;
+                }
+                filtered.add(item);
+            }
+            if (filtered.size() == items.size() || (tabs && !hasRetainedItem)) return items;
+            return filtered;
+        } catch (ReflectiveOperationException | SecurityException | LinkageError ignored) {
+            return items;
+        }
+    }
+
+    private static boolean isAiTab(String text) {
+        return "问一问AI".equalsIgnoreCase(text.replaceAll("\\s+", ""));
     }
 
     private static boolean isActive(Object value) {

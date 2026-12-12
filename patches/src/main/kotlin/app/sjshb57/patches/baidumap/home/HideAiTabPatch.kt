@@ -4,16 +4,15 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.baidumap.baiduMapMethod
+import app.sjshb57.patches.baidumap.referenceAt
 import app.sjshb57.patches.baidumap.referenceIndex
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.shared.registerName
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.iface.reference.Reference
 
 @Suppress("unused")
 val hideAiTabPatch = patch(
@@ -30,7 +29,6 @@ val hideAiTabPatch = patch(
         val implementation = checkNotNull(method.implementation)
         val instructions = implementation.instructions
         val binding = "Lcom/baidu/baidumaps/databinding/AiHomeUFOBinding;"
-        fun referenceAt(index: Int) = instructions.getOrNull(index)?.getReference<Reference>()
         fun callIndex(name: String) = method.referenceIndex(Opcode.INVOKE_DIRECT, "$owner->$name()V")
 
         val update = callIndex("updateThirdTab")
@@ -38,12 +36,12 @@ val hideAiTabPatch = patch(
             val jump = instructions[index] as? BuilderOffsetInstruction
             val target = jump?.target?.location?.index ?: return@single false
             jump.opcode == Opcode.IF_EQZ && target > update &&
-                referenceAt(target + 3).toString() == "$binding->newThird:Landroid/widget/FrameLayout;" &&
-                referenceAt(target + 4).toString() == "Landroid/view/View;->setVisibility(I)V"
+                instructions.referenceAt(target + 3).toString() == "$binding->newThird:Landroid/widget/FrameLayout;" &&
+                instructions.referenceAt(target + 4).toString() == "Landroid/view/View;->setVisibility(I)V"
         }
         val hidden = (instructions[branch] as BuilderOffsetInstruction).target.location.index
         val result = (0 until branch).last { instructions[it].opcode == Opcode.MOVE_RESULT }
-        val config = referenceAt(result - 1) as? MethodReference
+        val config = instructions.referenceAt(result - 1) as? MethodReference
         val register = instructions[result].registersUsed.single()
         check(config?.definingClass == "Lcom/baidu/baidumaps/aihome/panel/HomePanelTabConfig;" &&
             config.returnType == "Z" && config.parameterTypes.isEmpty() &&
@@ -83,9 +81,8 @@ val hideAiTabPatch = patch(
         }
         val panelImpl = checkNotNull(panel.implementation)
         val panelInstructions = panelImpl.instructions
-        fun panelRef(index: Int) = panelInstructions.getOrNull(index)?.getReference<Reference>()
         val configCall = panelInstructions.indices.single {
-            panelInstructions[it].opcode == Opcode.INVOKE_VIRTUAL && panelRef(it) == config
+            panelInstructions[it].opcode == Opcode.INVOKE_VIRTUAL && panelInstructions.referenceAt(it) == config
         }
         val panelResult = panelInstructions[configCall + 1]
         val panelBranch = panelInstructions[configCall + 3] as BuilderOffsetInstruction
@@ -94,14 +91,14 @@ val hideAiTabPatch = patch(
             panelBranch.registersUsed.single() == panelResult.registersUsed.single() &&
             panelInstructions[configCall + 2].opcode == Opcode.CONST_16 &&
             panelInstructions[configCall + 2].registersUsed.single() != panelResult.registersUsed.single() &&
-            panelRef(panelHidden + 2).toString() == "$binding->newThird:Landroid/widget/FrameLayout;" &&
-            panelRef(panelHidden + 3).toString() == "Landroid/view/View;->setVisibility(I)V") {
+            panelInstructions.referenceAt(panelHidden + 2).toString() == "$binding->newThird:Landroid/widget/FrameLayout;" &&
+            panelInstructions.referenceAt(panelHidden + 3).toString() == "Landroid/view/View;->setVisibility(I)V") {
             "Unexpected secondary tab configuration flow"
         }
 
         val panelOverlay = panel.referenceIndex(Opcode.INVOKE_DIRECT, "$panelOwner->showRedPoints()V")
         check(panelOverlay > panelHidden &&
-            panelRef(panelOverlay - 1).toString() == "$panelOwner->bindClick()V") {
+            panelInstructions.referenceAt(panelOverlay - 1).toString() == "$panelOwner->bindClick()V") {
             "Unexpected secondary tab binding flow"
         }
         val panelRegister = panel.registerName(panelResult.registersUsed.single())

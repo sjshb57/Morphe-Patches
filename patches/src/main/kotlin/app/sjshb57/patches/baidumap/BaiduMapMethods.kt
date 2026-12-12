@@ -9,6 +9,7 @@ import com.android.tools.smali.dexlib2.builder.BuilderInstruction
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.BuilderSwitchPayload
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.reference.Reference
 
 private const val PREFIX = "Lcom/baidu/baidumaps/"
@@ -28,6 +29,9 @@ internal fun MutableMethod.referenceIndex(opcode: Opcode, reference: String): In
 internal fun Method.references(reference: String): Boolean = instructionsOrNull?.any {
     it.getReference<Reference>()?.toString() == reference
 } == true
+
+internal fun List<Instruction>.referenceAt(index: Int): Reference? =
+    getOrNull(index)?.getReference<Reference>()
 
 internal fun List<BuilderInstruction>.hasBranchTargetIn(range: IntRange): Boolean = any { instruction ->
     when (instruction) {

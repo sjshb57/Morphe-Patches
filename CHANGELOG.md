@@ -1,3 +1,9 @@
+## [1.10.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.10.0-dev.1...v1.10.0-dev.2) (2026-12-12)
+
+### 🔧 Improvements
+
+* **百度地图:** 精简打车推广弹窗隐藏逻辑 ([fb51823](https://github.com/sjshb57/Morphe-Patches/commit/fb51823b8046bd3c70d73902008f36ae256da519))
+
 ## [1.10.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.1...v1.10.0-dev.1) (2026-12-12)
 
 ### ✨ New Features

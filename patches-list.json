@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.10.0-dev.1",
+  "version": "1.10.0-dev.2",
   "patches": [
     {
       "name": "Block Membership Web Pages",
@@ -3444,7 +3444,7 @@
     },
     {
       "name": "Hide Taxi Promotion Popup",
-      "description": "Hides large-image promotional popups on the taxi home page.",
+      "description": "Hides promotional popups on the taxi home page.",
       "default": true,
       "category": "Taxi",
       "compatiblePackages": [

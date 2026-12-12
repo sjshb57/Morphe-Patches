@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.10.0-dev.1** (`dev`) · **127 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.10.0-dev.2** (`dev`) · **127 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -187,7 +187,7 @@
 | **Hide Taxi Hot Pickup Label** | Hides the popular pickup location label while preserving the address and other status hints. |
 | **Hide Taxi My Promotions** | Hides coupon and badge entries and the promotional banner in the taxi user center. |
 | **Hide Taxi Notice Banner** | Hides the promotional notice banner on the taxi home page. |
-| **Hide Taxi Promotion Popup** | Hides large-image promotional popups on the taxi home page. |
+| **Hide Taxi Promotion Popup** | Hides promotional popups on the taxi home page. |
 | **Hide Taxi Security Center Icon** | Hides the security center shortcut on the taxi home map without disabling other safety features. |
 | **Hide Taxi VIP Avatar Frame** | Uses the normal avatar layout instead of the VIP avatar decoration on taxi pages. |
 | **Hide Version Update Dialog** | Hides the optional application update dialog without changing the update-check flow. |

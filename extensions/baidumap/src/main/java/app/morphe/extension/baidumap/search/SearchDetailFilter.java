@@ -1,14 +1,17 @@
 package app.morphe.extension.baidumap.search;
 
 import android.util.Log;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class SearchDetailFilter {
     private static final String TAG = "MorpheSearchDetailAiTab";
+    private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
     private SearchDetailFilter() {}
 
@@ -56,9 +59,16 @@ public final class SearchDetailFilter {
         try {
             List<Object> filtered = new ArrayList<>(items.size());
             boolean hasRetainedItem = false;
+            Class<?> itemType = null;
+            Method getter = null;
             for (Object item : items) {
                 if (item != null) {
-                    Object value = item.getClass().getMethod("getText").invoke(item);
+                    Class<?> type = item.getClass();
+                    if (type != itemType) {
+                        getter = type.getMethod("getText");
+                        itemType = type;
+                    }
+                    Object value = getter.invoke(item);
                     if (value instanceof String) {
                         String text = ((String) value).trim();
                         if (tabs ? isAiTab(text)
@@ -78,7 +88,7 @@ public final class SearchDetailFilter {
     }
 
     private static boolean isAiTab(String text) {
-        return "问一问AI".equalsIgnoreCase(text.replaceAll("\\s+", ""));
+        return "问一问AI".equalsIgnoreCase(WHITESPACE.matcher(text).replaceAll(""));
     }
 
     private static boolean isActive(Object value) {

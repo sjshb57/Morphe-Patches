@@ -6,6 +6,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.baidumap.hasBranchTargetIn
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
@@ -13,8 +14,6 @@ import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction30t
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.Reference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
@@ -72,14 +71,14 @@ val hideSplashAdsPatch = patch(
             ci.getOrNull(coldCall + 1)?.opcode == Opcode.RETURN_VOID) { "Unexpected startup notification path" }
 
         val coldStart = coldCall - 2
-        val result = ci.getOrNull(coldCall - 1) as? OneRegisterInstruction
-        val flag = ci[fallback + 4] as TwoRegisterInstruction
+        val result = ci.getOrNull(coldCall - 1)
+        val flag = ci[fallback + 4]
         val source = ref(ci.getOrNull(coldStart)).toString()
         check(coldStart == fallback + pattern.size &&
             ci[coldStart].opcode == Opcode.INVOKE_STATIC &&
             source.startsWith("Lcom/baidu/baidumaps/splash/SplashAdManager;->") &&
             source.endsWith("()Ljava/lang/String;") &&
-            result?.opcode == Opcode.MOVE_RESULT_OBJECT && result.registerA == flag.registerA &&
+            result?.opcode == Opcode.MOVE_RESULT_OBJECT && result.registersUsed.single() == flag.registersUsed.first() &&
             coldImpl.tryBlocks.isEmpty() &&
             !ci.hasBranchTargetIn((coldStart + 1)..coldCall)) { "Unexpected cold splash data path" }
 

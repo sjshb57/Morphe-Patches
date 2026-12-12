@@ -6,11 +6,11 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.p0Register
+import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.baidumap.references
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -56,7 +56,7 @@ val hideSearchDetailTaxiPromotionsPatch = patch(
                 val store = instructions.getOrNull(i + 2)
                 val field = store?.getReference<FieldReference>()
                 check(result?.opcode == Opcode.MOVE_RESULT_OBJECT && store?.opcode == Opcode.IPUT_OBJECT &&
-                    (result as OneRegisterInstruction).registerA == (store as TwoRegisterInstruction).registerA &&
+                    result.registersUsed.single() == store.registersUsed.first() &&
                     field?.definingClass == model && field.type == "Ljava/lang/String;") {
                     "Unexpected taxi promotion field assignment: $getter"
                 }
@@ -68,9 +68,9 @@ val hideSearchDetailTaxiPromotionsPatch = patch(
         val implementation = checkNotNull(method.implementation)
         val first = implementation.instructions.first()
         check(first.opcode == Opcode.SGET_OBJECT) { "Unexpected taxi button method entry" }
-        val register = (first as OneRegisterInstruction).registerA
-        check(register in 0..15 && register < implementation.registerCount - 3 &&
-            implementation.registerCount - 2 <= 15) { "Unexpected taxi button register layout" }
+        val register = first.registersUsed.single()
+        check(register in 0..15 && register < method.p0Register &&
+            method.p0Register + 1 <= 15) { "Unexpected taxi button register layout" }
 
         method.addInstructions(0, buildString {
             appendLine("if-eqz p1, :keep_taxi_button")

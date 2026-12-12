@@ -6,10 +6,10 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.sjshb57.patches.baidumap.hasBranchTargetIn
+import app.sjshb57.patches.baidumap.referenceAt
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.reference.Reference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 @Suppress("unused")
@@ -33,11 +33,9 @@ val hideSearchVoiceBarPatch = patch(
         }
         val implementation = checkNotNull(method.implementation)
         val instructions = implementation.instructions
-        fun referenceAt(index: Int) =
-            instructions.getOrNull(index)?.getReference<Reference>()?.toString()
 
         val start = instructions.indices.single {
-            instructions[it].opcode == Opcode.NEW_INSTANCE && referenceAt(it) == voice
+            instructions[it].opcode == Opcode.NEW_INSTANCE && instructions.referenceAt(it)?.toString() == voice
         }
         val pattern = listOf(
             Opcode.NEW_INSTANCE, Opcode.IGET_OBJECT, Opcode.MOVE_OBJECT, Opcode.CHECK_CAST,
@@ -45,11 +43,11 @@ val hideSearchVoiceBarPatch = patch(
             Opcode.IPUT_OBJECT, Opcode.SGET_OBJECT, Opcode.INVOKE_VIRTUAL,
         )
         val end = start + pattern.size
-        check(referenceAt(start - 1) == "$owner->destoryVoiceBar()V" &&
+        check(instructions.referenceAt(start - 1)?.toString() == "$owner->destoryVoiceBar()V" &&
             instructions.drop(start).take(pattern.size).map { it.opcode } == pattern &&
-            referenceAt(start + 7) ==
+            instructions.referenceAt(start + 7)?.toString() ==
                 "$voice-><init>(Lcom/baidu/baidumaps/poi/newpoi/home/PoiSearchUIComponent;Landroidx/databinding/ObservableField;)V" &&
-            referenceAt(start + 8) == "$owner->voiceBar:$voice" &&
+            instructions.referenceAt(start + 8)?.toString() == "$owner->voiceBar:$voice" &&
             instructions.getOrNull(end)?.opcode == Opcode.RETURN_VOID &&
             implementation.tryBlocks.isEmpty() &&
             !instructions.hasBranchTargetIn(start until end)) { "Unexpected search voice bar creation path" }

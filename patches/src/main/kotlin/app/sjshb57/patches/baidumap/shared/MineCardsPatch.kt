@@ -4,11 +4,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
+import app.morphe.patcher.util.registersUsed
+import app.sjshb57.patches.baidumap.referenceAt
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val ADAPTER_CLASS = "Lapp/morphe/extension/baidumap/mine/MineCardAdapter;"
 private const val DATA_BUFFER_TRANSLATE = "Lcom/baidu/talos/core/data/DataBuffer;->translate(Ljava/lang/Object;)[B"
@@ -110,23 +109,22 @@ internal val mineCardsPatch = patch {
                     it.name == "run" && it.parameterTypes.isEmpty() && it.returnType == "V"
                 }
                 val instructions = checkNotNull(method.implementation).instructions
-                fun ref(index: Int) = (instructions.getOrNull(index) as? ReferenceInstruction)?.reference?.toString()
                 val index = instructions.indices.single {
-                    instructions[it].opcode == Opcode.INVOKE_STATIC && ref(it) == DATA_BUFFER_TRANSLATE
+                    instructions[it].opcode == Opcode.INVOKE_STATIC && instructions.referenceAt(it)?.toString() == DATA_BUFFER_TRANSLATE
                 }
-                val call = instructions[index] as FiveRegisterInstruction
-                val paramGet = instructions.getOrNull(index - 1) as? TwoRegisterInstruction
+                val call = instructions[index].registersUsed
+                val paramGet = instructions.getOrNull(index - 1)
                 check(
                     paramGet != null &&
                         paramGet.opcode == Opcode.IGET_OBJECT &&
-                        ref(index - 1)?.endsWith(":Lcom/baidu/talos/core/data/ParamMap;") == true &&
-                        call.registerCount == 1 &&
-                        paramGet.registerA == call.registerC,
+                        instructions.referenceAt(index - 1)?.toString()?.endsWith(":Lcom/baidu/talos/core/data/ParamMap;") == true &&
+                        call.size == 1 &&
+                        paramGet.registersUsed.first() == call.single(),
                 ) { "Unexpected TalosBridge.run ParamMap flow in $owner" }
 
                 method.addInstructions(
                     index,
-                    "invoke-static {v${call.registerC}}, $ADAPTER_CLASS->adapt(Ljava/lang/Object;)V",
+                    "invoke-static {v${call.single()}}, $ADAPTER_CLASS->adapt(Ljava/lang/Object;)V",
                 )
             }
         } finally {

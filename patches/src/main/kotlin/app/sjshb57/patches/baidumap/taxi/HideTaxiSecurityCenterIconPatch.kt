@@ -1,6 +1,6 @@
 package app.sjshb57.patches.baidumap.taxi
 
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
@@ -8,7 +8,6 @@ import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -39,12 +38,12 @@ val hideTaxiSecurityCenterIconPatch = patch(
                 call?.opcode == Opcode.INVOKE_VIRTUAL &&
                 call.getReference<MethodReference>()?.toString() ==
                 "Landroid/widget/ImageView;->setVisibility(I)V" &&
-                call.registersUsed.toList() == listOf(
-                    (field as OneRegisterInstruction).registerA,
-                    (literal as OneRegisterInstruction).registerA
+                call.registersUsed == listOf(
+                    field.registersUsed.first(),
+                    literal.registersUsed.single()
                 )
         }
-        val register = (instructions[index + 1] as OneRegisterInstruction).registerA
-        method.replaceInstructions(index + 1, "const/16 v$register, 0x8")
+        val register = instructions[index + 1].registersUsed.single()
+        method.replaceInstruction(index + 1, "const/16 v$register, 0x8")
     }
 }

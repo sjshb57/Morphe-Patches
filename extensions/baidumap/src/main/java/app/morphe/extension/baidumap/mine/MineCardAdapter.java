@@ -1,7 +1,6 @@
 package app.morphe.extension.baidumap.mine;
 
 import android.util.Log;
-import app.morphe.extension.baidumap.shared.MineCardRules;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -28,9 +27,26 @@ public final class MineCardAdapter {
     private static final String BUNDLE_SUFFIX = ".bundle";
     private static final long MAX_BUNDLE_BYTES = 4L * 1024L * 1024L;
     private static final char[] HEX = "0123456789abcdef".toCharArray();
+    private static final Set<String> KNOWN_IDS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+        "banner", "goldCoin", "dxmFinance", "gold", "voice", "oldVoice",
+        "car", "carLogo", "sport", "contribution", "userOperation", "customService"
+    )));
 
-    private static volatile Method getStringMethod;
-    private static volatile Method putStringMethod;
+    private static final List<String> HIDDEN_IDS = parseHiddenIds(getHiddenCardIdsCsv());
+    private static final Set<String> HIDDEN_FEATURES = parseHiddenFeatures(getHiddenFeaturesCsv());
+    private static volatile BridgeMethods bridgeMethods;
+
+    private static final class BridgeMethods {
+        final Class<?> type;
+        final Method getter;
+        final Method setter;
+
+        BridgeMethods(Class<?> type) throws NoSuchMethodException {
+            this.type = type;
+            getter = type.getMethod("getString", String.class);
+            setter = type.getMethod("putString", String.class, String.class);
+        }
+    }
 
     private MineCardAdapter() {}
 
@@ -47,20 +63,17 @@ public final class MineCardAdapter {
     public static void adapt(Object paramMap) {
         if (paramMap == null) return;
         try {
-            Method getter = getStringMethod;
-            Method setter = putStringMethod;
-            if (getter == null || setter == null) {
-                Class<?> type = paramMap.getClass();
-                getter = type.getMethod("getString", String.class);
-                setter = type.getMethod("putString", String.class, String.class);
-                getStringMethod = getter;
-                putStringMethod = setter;
+            Class<?> type = paramMap.getClass();
+            BridgeMethods methods = bridgeMethods;
+            if (methods == null || methods.type != type) {
+                methods = new BridgeMethods(type);
+                bridgeMethods = methods;
             }
-            String pkgName = (String) getter.invoke(paramMap, "biz_pkg_name");
-            String pkgPath = (String) getter.invoke(paramMap, "biz_pkg_path");
+            String pkgName = (String) methods.getter.invoke(paramMap, "biz_pkg_name");
+            String pkgPath = (String) methods.getter.invoke(paramMap, "biz_pkg_path");
             String adaptedPath = adaptPath(pkgName, pkgPath);
             if (adaptedPath != null && !adaptedPath.equals(pkgPath)) {
-                setter.invoke(paramMap, "biz_pkg_path", adaptedPath);
+                methods.setter.invoke(paramMap, "biz_pkg_path", adaptedPath);
             }
         } catch (Exception error) {
             Log.w(TAG, "Bridge adaptation skipped: " + error.getClass().getSimpleName());
@@ -71,9 +84,7 @@ public final class MineCardAdapter {
         if (pkgPath == null || !isSupportedPackage(pkgName)) {
             return pkgPath;
         }
-        List<String> hiddenIds = parseHiddenIds(getHiddenCardIdsCsv());
-        Set<String> hiddenFeatures = parseHiddenFeatures(getHiddenFeaturesCsv());
-        if (hiddenIds.isEmpty() && hiddenFeatures.isEmpty()) {
+        if (HIDDEN_IDS.isEmpty() && HIDDEN_FEATURES.isEmpty()) {
             return pkgPath;
         }
 
@@ -97,7 +108,7 @@ public final class MineCardAdapter {
             }
 
             String source = new String(readBytes(original), StandardCharsets.UTF_8);
-            String filtered = filterBundle(pkgName, source, hiddenIds, hiddenFeatures);
+            String filtered = filterBundle(pkgName, source, HIDDEN_IDS, HIDDEN_FEATURES);
             if (source.equals(filtered)) {
                 Log.w(TAG, "No compatible template: " + pkgName);
                 return pkgPath;
@@ -131,10 +142,6 @@ public final class MineCardAdapter {
                 || "userCenter".equals(pkgName)
                 || "messageCenter".equals(pkgName)
                 || "NearbyTalosPage".equals(pkgName);
-    }
-
-    static String filterBundle(String source, List<String> hiddenIds, Set<String> hiddenFeatures) {
-        return filterBundle(null, source, hiddenIds, hiddenFeatures);
     }
 
     static String filterBundle(
@@ -292,11 +299,10 @@ public final class MineCardAdapter {
 
     private static List<String> parseHiddenIds(String csv) {
         if (csv == null || csv.isEmpty()) return Collections.emptyList();
-        Set<String> known = MineCardRules.knownIds();
         List<String> result = new ArrayList<>();
         for (String token : csv.split(",")) {
             String id = token.trim();
-            if (!id.isEmpty() && known.contains(id) && !result.contains(id)) {
+            if (!id.isEmpty() && KNOWN_IDS.contains(id) && !result.contains(id)) {
                 result.add(id);
             }
         }

@@ -4,12 +4,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
+import app.morphe.patcher.util.registersUsed
 import app.sjshb57.patches.baidumap.baiduMapMethod
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 import app.sjshb57.patches.shared.registerName
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 @Suppress("unused")
@@ -34,9 +33,8 @@ val hideHomeFeedPatch = patch(
                 "$owner->rootView:Landroid/widget/FrameLayout;" &&
                 instructions.getOrNull(index + 1)?.opcode == Opcode.RETURN_OBJECT
         }
-        val field = instructions[index] as TwoRegisterInstruction
-        val root = field.registerA
-        check(field.registerB == receiver && (instructions[index + 1] as OneRegisterInstruction).registerA == root) {
+        val (root, source) = instructions[index].registersUsed
+        check(source == receiver && instructions[index + 1].registersUsed.single() == root) {
             "Unexpected home feed root register"
         }
         val rootRegister = method.registerName(root)

@@ -1,3 +1,9 @@
+## [1.9.1-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.1-dev.2...v1.9.1-dev.3) (2026-12-12)
+
+### 🔧 Improvements
+
+* **百度地图:** 精简寄存器读取及统一日志标签 ([7cf1b51](https://github.com/sjshb57/Morphe-Patches/commit/7cf1b513c99d028680470d7e25dfa0c10ef6e65d))
+
 ## [1.9.1-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.9.1-dev.1...v1.9.1-dev.2) (2026-12-12)
 
 ### 🔧 Improvements

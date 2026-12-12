@@ -15,7 +15,7 @@
 ## 补丁列表
 
 <!-- PATCHES_START -->
-> **[v1.9.0-dev.9](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.9.0-dev.9)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**126 patches** across **7 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.9.1-dev.1](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.9.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**126 patches** across **7 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|

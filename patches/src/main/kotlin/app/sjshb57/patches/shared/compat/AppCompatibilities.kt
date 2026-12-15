@@ -67,4 +67,13 @@ internal object AppCompatibilities {
             AppTarget(version = "22.3.0", versionCode = 1680),
         ),
     )
+
+    val GEOMETRY_DASH_SUBZERO = Compatibility(
+        name = "几何冲刺 零度",
+        packageName = "com.robtopx.geometrydashsubzero",
+        apkFileType = ApkFileType.APKS,
+        targets = listOf(
+            AppTarget(version = "2.2.148", versionCode = 13),
+        ),
+    )
 }

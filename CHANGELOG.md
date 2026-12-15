@@ -1,3 +1,9 @@
+## [1.12.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.12.0-dev.2...v1.12.0-dev.3) (2026-12-15)
+
+### ✨ New Features
+
+* **几何冲刺零度:** 新增应用名称修改补丁 ([77202ec](https://github.com/sjshb57/Morphe-Patches/commit/77202ec10b937f34a4bf8fdaaa9ed946b0c2dc1f))
+
 ## [1.12.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.12.0-dev.1...v1.12.0-dev.2) (2026-12-15)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.12.0-dev.2** (`dev`) · **144 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.12.0-dev.3** (`dev`) · **145 patches** across **8 apps** · back to [README](README.md)
 
 ---
 
@@ -80,6 +80,16 @@
 | **Hide Screenshot Feedback** | Hides the feedback overlay shown after taking a screenshot. |
 | **Remove Unused Languages** | Removes translations except the selected languages, keeping default resources.<br><sub>Options: Languages to keep</sub> |
 | **Remove Unused SDKs** | Removes the disabled advertising, analytics, advertising ID and Weibo SDK classes and selected files. May affect related integrations. |
+
+---
+
+## 几何冲刺 零度 (com.robtopx.geometrydashsubzero)
+
+**Supported versions:** `2.2.148`
+
+| Patch | Details |
+|---|---|
+| **Rename App** | Renames the app to 几何冲刺 零度. |
 
 ---
 

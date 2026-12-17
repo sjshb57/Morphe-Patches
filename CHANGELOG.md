@@ -1,3 +1,9 @@
+## [1.14.0-dev.5](https://github.com/sjshb57/Morphe-Patches/compare/v1.14.0-dev.4...v1.14.0-dev.5) (2026-12-17)
+
+### 🔧 Improvements
+
+* 精简补丁指令格式及控制流标签处理 ([0a51c23](https://github.com/sjshb57/Morphe-Patches/commit/0a51c239d52161ad071fed96e81b1eec61496a06))
+
 ## [1.14.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.14.0-dev.3...v1.14.0-dev.4) (2026-12-17)
 
 ### 🐛 Bug Fixes

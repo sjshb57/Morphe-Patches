@@ -1,3 +1,9 @@
+## [1.14.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.14.0-dev.3...v1.14.0-dev.4) (2026-12-17)
+
+### 🐛 Bug Fixes
+
+* **小米音乐:** 修复首页卡片构造方法寄存器检查 ([5e6a105](https://github.com/sjshb57/Morphe-Patches/commit/5e6a10502ab201f717a38db17eeb4e726fd54265))
+
 ## [1.14.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.14.0-dev.2...v1.14.0-dev.3) (2026-12-17)
 
 ### 🔧 Improvements

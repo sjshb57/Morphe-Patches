@@ -1,3 +1,9 @@
+## [1.15.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.14.0...v1.15.0-dev.1) (2026-12-17)
+
+### ✨ New Features
+
+* **小米音乐:** 支持非小米设备安装 ([105f36b](https://github.com/sjshb57/Morphe-Patches/commit/105f36b5f36be329d3e6b8e2573d045506f19cc6))
+
 ## [1.14.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.13.0...v1.14.0) (2026-12-17)
 
 ### ✨ New Features

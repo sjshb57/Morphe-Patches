@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.15.0-dev.1** (`dev`) · **181 patches** across **11 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.15.0-dev.2** (`dev`) · **181 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
 ## Battery Guru (com.paget96.batteryguru)
 
-**Supported versions:** `2.5.1.3`
+**Supported versions:** `2.5.1.4`
 
 | Patch | Details |
 |---|---|

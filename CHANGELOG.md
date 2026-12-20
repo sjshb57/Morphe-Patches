@@ -1,3 +1,9 @@
+## [1.15.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.15.0-dev.2...v1.15.0-dev.3) (2026-12-20)
+
+### 🔧 Improvements
+
+* 更新 Morphe Patcher 依赖至 2.9.1 ([aa1846c](https://github.com/sjshb57/Morphe-Patches/commit/aa1846c3291f4e4f29cb520dcf2b04bb7f3953fa))
+
 ## [1.15.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.15.0-dev.1...v1.15.0-dev.2) (2026-12-20)
 
 ### 🚀 Updated App Support

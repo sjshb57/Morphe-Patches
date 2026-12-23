@@ -37,7 +37,7 @@ internal object AppCompatibilities {
         packageName = "com.paget96.batteryguru",
         apkFileType = ApkFileType.APK,
         targets = listOf(
-            AppTarget(version = "2.5.1.4", versionCode = 751),
+            AppTarget(version = "2.5.1.5", versionCode = 752),
         ),
     )
 

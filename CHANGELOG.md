@@ -1,3 +1,9 @@
+## [1.15.0-dev.4](https://github.com/sjshb57/Morphe-Patches/compare/v1.15.0-dev.3...v1.15.0-dev.4) (2026-12-23)
+
+### 🚀 Updated App Support
+
+* **Battery Guru:** 适配 2.5.1.5版本 ([abc3660](https://github.com/sjshb57/Morphe-Patches/commit/abc366015656134ac9936cd1d6fe447df6460980))
+
 ## [1.15.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.15.0-dev.2...v1.15.0-dev.3) (2026-12-20)
 
 ### 🔧 Improvements

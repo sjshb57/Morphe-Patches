@@ -15,11 +15,11 @@
 ## 补丁列表
 
 <!-- PATCHES_START -->
-> **[v1.15.0-dev.3](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.15.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**181 patches** across **11 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.15.0-dev.4](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.15.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**181 patches** across **11 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Battery Guru**](PATCHES.md#battery-guru-compaget96batteryguru) | 11 | `2.5.1.4` | [`com.paget96.batteryguru`](https://play.google.com/store/apps/details?id=com.paget96.batteryguru) |
+| 1 | [**Battery Guru**](PATCHES.md#battery-guru-compaget96batteryguru) | 11 | `2.5.1.5` | [`com.paget96.batteryguru`](https://play.google.com/store/apps/details?id=com.paget96.batteryguru) |
 | 2 | [**Geometry Dash Lite**](PATCHES.md#geometry-dash-lite-comrobtopxgeometryjumplite) | 9 | `2.2.148` | [`com.robtopx.geometryjumplite`](https://play.google.com/store/apps/details?id=com.robtopx.geometryjumplite) |
 | 3 | [**Geometry Dash Meltdown**](PATCHES.md#geometry-dash-meltdown-comrobtopxgeometrydashmeltdown) | 9 | `2.2.148` | [`com.robtopx.geometrydashmeltdown`](https://play.google.com/store/apps/details?id=com.robtopx.geometrydashmeltdown) |
 | 4 | [**Geometry Dash SubZero**](PATCHES.md#geometry-dash-subzero-comrobtopxgeometrydashsubzero) | 9 | `2.2.148` | [`com.robtopx.geometrydashsubzero`](https://play.google.com/store/apps/details?id=com.robtopx.geometrydashsubzero) |

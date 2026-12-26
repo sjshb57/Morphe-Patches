@@ -1,3 +1,9 @@
+## [1.16.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.16.0-dev.2...v1.16.0-dev.3) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **百度地图:** 修复搜索引导卡仍可跳转到已隐藏 AI 标签的问题 ([004f175](https://github.com/sjshb57/Morphe-Patches/commit/004f175b04f6f28646e0e1b84780b89434751bca))
+
 ## [1.16.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.16.0-dev.1...v1.16.0-dev.2) (2026-12-26)
 
 ### 🚀 Updated App Support

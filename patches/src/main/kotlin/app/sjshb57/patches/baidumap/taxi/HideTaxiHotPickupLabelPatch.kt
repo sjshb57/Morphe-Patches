@@ -43,7 +43,6 @@ val hideTaxiHotPickupLabelPatch = patch(
             """.trimIndent()
         )
 
-        // 预约页单独设置提示，传空串让原方法收起标签并保留上车地址。
         val label = "附近最热上车位置"
         val callback = classDefByStrings(label).single {
             it.type.startsWith("Lmap/android/baidu/rentcaraar/reservation/page/ReservationHomePage\$")

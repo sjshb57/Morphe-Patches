@@ -34,7 +34,6 @@ val hideTaxiFloatingAdPatch = patch(
                 it.references("$view->getDraggingImageView()Landroid/widget/ImageView;")
         }
 
-        // 两套手机页面及横竖屏切换共用此方法，复用无推广数据时的隐藏分支。
         val instructions = checkNotNull(display.implementation).instructions
         val index = instructions.indices.single { i ->
             val field = instructions[i].getReference<FieldReference>() ?: return@single false

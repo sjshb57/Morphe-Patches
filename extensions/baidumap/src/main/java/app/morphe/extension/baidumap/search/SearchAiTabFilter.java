@@ -91,6 +91,8 @@ public final class SearchAiTabFilter {
             return false;
         }
         obj.put("tabList", filtered);
+        filterTabLinks(obj.optJSONArray("data"), removedKeys);
+        filterTabLinks(obj.optJSONArray("topComponents"), removedKeys);
         for (String key : new String[]{"default_tab", "defaultTab", "ext_select_tab"}) {
             Object selected = obj.opt(key);
             if (isAiKey(selected) || removedKeys.contains(selected)) {
@@ -98,5 +100,37 @@ public final class SearchAiTabFilter {
             }
         }
         return true;
+    }
+
+    private static void filterTabLinks(JSONArray items, Set<String> removedKeys) {
+        if (items == null || removedKeys.isEmpty()) return;
+        for (int i = items.length() - 1; i >= 0; i--) {
+            JSONObject item = items.optJSONObject(i);
+            JSONObject tpl = item == null ? null : item.optJSONObject("tplInfo");
+            if (tpl == null) continue;
+
+            String name = tpl.optString("tplName");
+            if ("ds-guidance".equals(name)) {
+                if (removedKeys.contains("deepseek")) items.remove(i);
+                continue;
+            }
+            if (!"guide-strip".equals(name) && !"joint-line".equals(name)) continue;
+            JSONObject data = tpl.optJSONObject("data");
+            JSONObject poi = item.optJSONObject("poiInfo");
+            if (!"changeTab".equals(prop(data, poi, "clickType"))) continue;
+            if ("guide-strip".equals(name)) {
+                if (removedKeys.contains(prop(data, poi, "tab"))) items.remove(i);
+            } else {
+                Object url = prop(data, poi, "jumpUrl");
+                if (url != null && url != JSONObject.NULL && !"".equals(url)) continue;
+                if (prop(data, poi, "clickParams") instanceof JSONObject params
+                        && removedKeys.contains(params.opt("tab"))) items.remove(i);
+            }
+        }
+    }
+
+    private static Object prop(JSONObject data, JSONObject poi, String key) {
+        if (poi != null && poi.has(key)) return poi.opt(key);
+        return data == null ? null : data.opt(key);
     }
 }

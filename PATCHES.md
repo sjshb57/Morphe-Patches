@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.16.0-dev.1** (`dev`) · **182 patches** across **11 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.16.0-dev.2** (`dev`) · **182 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
@@ -218,7 +218,7 @@
 
 ## 百度地图 (com.baidu.BaiduMap)
 
-**Supported versions:** `22.3.0`
+**Supported versions:** `22.4.0`
 
 | Patch | Details |
 |---|---|

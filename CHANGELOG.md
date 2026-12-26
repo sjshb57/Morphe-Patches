@@ -1,3 +1,9 @@
+## [1.16.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.16.0-dev.1...v1.16.0-dev.2) (2026-12-26)
+
+### 🚀 Updated App Support
+
+* **百度地图:** 适配 22.4.0 并完善搜索 AI 标签、打车浮窗和上车提示隐藏 ([64b4483](https://github.com/sjshb57/Morphe-Patches/commit/64b4483b917d0a0b916e7f23d6632a608208ff6e))
+
 ## [1.16.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.15.0...v1.16.0-dev.1) (2026-12-26)
 
 ### ✨ New Features

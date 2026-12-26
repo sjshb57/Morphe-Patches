@@ -1,3 +1,9 @@
+## [1.16.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.15.0...v1.16.0-dev.1) (2026-12-26)
+
+### ✨ New Features
+
+* **百度地图:** 新增驾车路线车机连接推广隐藏补丁 ([d73adb5](https://github.com/sjshb57/Morphe-Patches/commit/d73adb52a508de20ef002928272a6b0fb2bc909c))
+
 ## [1.15.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.14.0...v1.15.0) (2026-12-23)
 
 ### ✨ New Features

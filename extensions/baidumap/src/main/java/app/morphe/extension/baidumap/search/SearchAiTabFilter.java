@@ -1,6 +1,8 @@
 package app.morphe.extension.baidumap.search;
 
 import android.util.Log;
+import java.util.HashSet;
+import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -60,35 +62,38 @@ public final class SearchAiTabFilter {
         return changed;
     }
 
+    private static boolean isAiKey(Object key) {
+        return "chat".equals(key) || "deepseek".equals(key);
+    }
+
     private static boolean filterTabs(JSONObject obj) throws JSONException {
         JSONArray tabs = obj.optJSONArray("tabList");
         if (tabs == null) {
             return false;
         }
         JSONArray filtered = new JSONArray();
+        Set<String> removedKeys = new HashSet<>();
         String fallback = "";
-        boolean changed = false;
         for (int i = 0; i < tabs.length(); i++) {
             JSONObject tab = tabs.optJSONObject(i);
-            if (tab != null && ("chat".equals(tab.optString("key"))
-                    || "chat".equals(tab.optString("componentType")))) {
-                changed = true;
+            String key = tab != null && tab.opt("key") instanceof String value ? value : "";
+            String type = tab == null ? "" : tab.optString("componentType");
+            if (isAiKey(key) || "chat".equals(type) || "deep-seek".equals(type)) {
+                if (!key.isEmpty()) removedKeys.add(key);
                 continue;
             }
             filtered.put(tabs.opt(i));
-            if (tab != null) {
-                String key = tab.optString("key");
-                if (!key.isEmpty() && (fallback.isEmpty() || "list".equals(key))) {
-                    fallback = key;
-                }
+            if (!key.isEmpty() && (fallback.isEmpty() || "list".equals(key))) {
+                fallback = key;
             }
         }
-        if (!changed || fallback.isEmpty()) {
+        if (filtered.length() == tabs.length() || fallback.isEmpty()) {
             return false;
         }
         obj.put("tabList", filtered);
         for (String key : new String[]{"default_tab", "defaultTab", "ext_select_tab"}) {
-            if ("chat".equals(obj.optString(key))) {
+            Object selected = obj.opt(key);
+            if (isAiKey(selected) || removedKeys.contains(selected)) {
                 obj.put(key, fallback);
             }
         }

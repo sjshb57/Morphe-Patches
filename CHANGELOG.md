@@ -1,3 +1,21 @@
+## [1.18.0-dev.3](https://github.com/sjshb57/Morphe-Patches/compare/v1.18.0-dev.2...v1.18.0-dev.3) (2027-01-02)
+
+### 🚀 Updated App Support
+
+* **Battery Guru:** 适配 2.5.1.7 并修复 CrashGuard 禁用补丁匹配失败的问题 ([ef48a91](https://github.com/sjshb57/Morphe-Patches/commit/ef48a9142b441ecc4a1f8b8958ee846d8e685a8f))
+
+## [1.18.0-dev.2](https://github.com/sjshb57/Morphe-Patches/compare/v1.18.0-dev.1...v1.18.0-dev.2) (2026-12-29)
+
+### ✨ New Features
+
+* **百度地图:** 新增地点详情页「大家还在看」隐藏补丁 ([5e5d600](https://github.com/sjshb57/Morphe-Patches/commit/5e5d6003fcdeed2ec8c4a4c6d5b9f405a3414063))
+
+## [1.18.0-dev.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.17.0...v1.18.0-dev.1) (2026-12-29)
+
+### ✨ New Features
+
+* **百度地图:** 新增地点详情页「更多」分组隐藏补丁 ([b62c3d2](https://github.com/sjshb57/Morphe-Patches/commit/b62c3d2bdda889a7c4e150be5ad912f841487543))
+
 ## [1.17.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.16.0...v1.17.0) (2026-12-29)
 
 ### ✨ New Features

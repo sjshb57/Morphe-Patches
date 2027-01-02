@@ -7,23 +7,18 @@ import org.json.JSONObject;
 public final class PlaceDetailFilter {
     private PlaceDetailFilter() {}
 
-    public static String hideFeed(String json) {
-        return filter(json, true, false);
-    }
+    private static boolean hideFeed() { return false; }
+    private static boolean hideHotels() { return false; }
+    private static boolean hideMore() { return false; }
+    private static boolean hideRelatedBusinesses() { return false; }
 
-    public static String hideHotels(String json) {
-        return filter(json, false, true);
-    }
-
-    public static String hideBoth(String json) {
-        return filter(json, true, true);
-    }
-
-    private static String filter(String json, boolean feed, boolean hotels) {
-        if (json == null || !json.contains("avocado")) return json;
-        feed = feed && json.contains("mediafeedcard");
-        hotels = hotels && json.contains("hotelnearbyhotsale2");
-        if (!feed && !hotels) return json;
+    public static String filter(String json) {
+        if (json == null || !json.contains("avocado") || !json.contains("\"cards\"")) return json;
+        boolean feed = hideFeed() && json.contains("mediafeedcard");
+        boolean hotels = hideHotels() && json.contains("hotelnearbyhotsale2");
+        boolean more = hideMore();
+        boolean relatedBusinesses = hideRelatedBusinesses() && json.contains("meglocalrelated");
+        if (!feed && !hotels && !more && !relatedBusinesses) return json;
         try {
             JSONObject root = new JSONObject(json);
             JSONObject avocado = root.optJSONObject("avocado");
@@ -34,10 +29,13 @@ public final class PlaceDetailFilter {
             JSONArray filtered = new JSONArray();
             for (int i = 0; i < cards.length(); i++) {
                 JSONObject card = cards.optJSONObject(i);
-                if (card != null && card.optJSONObject("card_info") != null) {
+                JSONObject cardInfo = card == null ? null : card.optJSONObject("card_info");
+                if (cardInfo != null) {
                     JSONObject info = card.optJSONObject("info");
-                    if ((feed && matches(info, "mediafeedcard"))
-                            || (hotels && matches(info, "hotelnearbyhotsale2"))) continue;
+                    if ((more && isMoreCard(cardInfo, info))
+                            || (feed && matches(info, "mediafeedcard"))
+                            || (hotels && matches(info, "hotelnearbyhotsale2"))
+                            || (relatedBusinesses && matches(info, "meglocalrelated"))) continue;
                 }
                 filtered.put(cards.opt(i));
             }
@@ -47,6 +45,13 @@ public final class PlaceDetailFilter {
         } catch (JSONException ignored) {
             return json;
         }
+    }
+
+    private static boolean isMoreCard(JSONObject cardInfo, JSONObject info) {
+        String group = cardInfo.isNull("module_name") ? "" : cardInfo.optString("module_name", "");
+        if ("更多".equals(group)) return true;
+        if (!group.isEmpty() && !"未分类".equals(group)) return false;
+        return matches(info, "mediaslidenewcard") || matches(info, "recommendoilstation");
     }
 
     private static boolean matches(JSONObject info, String module) {

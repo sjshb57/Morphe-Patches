@@ -1,8 +1,9 @@
 package app.sjshb57.patches.batteryguru.privacy
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
+import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.deleteResource
 import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -24,30 +25,19 @@ val disableCrashGuardPatch = patch(
     compatibleWith(AppCompatibilities.BATTERY_GURU)
     category("Privacy")
     execute {
-        Fingerprint(
-            returnType = "V",
-            parameters = emptyList(),
-            custom = { method, _ -> method.instructionsOrNull?.any {
-                it.getReference<MethodReference>()?.toString() ==
-                    "Lcrashguard/android/library/CrashGuard;->initialize(Landroid/content/Context;Lcrashguard/android/library/CrashGuard${'$'}Project;)Lcrashguard/android/library/CrashGuard;"
-            } == true },
-        ).matchAll().single().method.returnEarly()
+        val controller = classDefByStrings("crashguard.android.library.SchedulerReceiver").single()
         Fingerprint(
             isStatic = true,
             returnType = "V",
-            strings = listOf("CrashGuard "),
-            custom = { method, _ -> method.instructionsOrNull?.any {
-                it.getReference<MethodReference>()?.toString() ==
-                    "Lcrashguard/android/library/CrashGuard;->start()V"
-            } == true },
-        ).matchAll().single().method.returnEarly()
+            parameters = listOf(controller.type, "Z"),
+        ).matchAll(controller).single().method.returnEarly()
 
         val guard = mutableClassDefBy(NATIVE_GUARD)
         val constructor = guard.methods.single { it.name == "<init>" && it.parameterTypes.isEmpty() }
         val first = constructor.implementation!!.instructions.first()
         check(first.opcode == Opcode.INVOKE_DIRECT &&
             first.getReference<MethodReference>()?.toString() == "Ljava/lang/Object;-><init>()V")
-        constructor.addInstructions(1, "return-void")
+        constructor.addInstruction(1, "return-void")
         guard.methods.single { it.returnType == "V" && it.parameterTypes.map { p -> p.toString() } ==
             listOf("Landroid/content/Context;", "Ljava/lang/String;", "Ljava/lang/String;") }.returnEarly()
         val read = guard.methods.single { it.returnType == "Ljava/io/ByteArrayInputStream;" &&

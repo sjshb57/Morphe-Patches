@@ -1,39 +1,24 @@
 package app.sjshb57.patches.baidumap.search
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getMutableMethod
+import app.morphe.patcher.util.returnEarly
 import app.sjshb57.patches.shared.compat.AppCompatibilities
 
 private const val PLACE_DETAIL_FILTER = "Lapp/morphe/extension/baidumap/search/PlaceDetailFilter;"
-private val enabledFilters = linkedSetOf<String>()
 
 private val placeDetailCardsPatch = patch {
     extendWith("extensions/baidumap.mpe")
 
     execute {
-        enabledFilters.clear()
-    }
-
-    finalize {
-        try {
-            val filter = when (enabledFilters.size) {
-                0 -> return@finalize
-                1 -> enabledFilters.single()
-                2 -> "hideBoth"
-                else -> error("Unexpected place detail filters")
-            }
-            classDefBy("Lcom/baidu/mapframework/braavos/CallbackContext;").methods.single {
-                it.name == "success" && it.returnType == "V" &&
-                    it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;")
-            }.getMutableMethod().addInstructions(0, """
-                invoke-static {p1}, $PLACE_DETAIL_FILTER->$filter(Ljava/lang/String;)Ljava/lang/String;
-                move-result-object p1
-            """.trimIndent())
-        } finally {
-            enabledFilters.clear()
-        }
+        mutableClassDefBy("Lcom/baidu/mapframework/braavos/CallbackContext;").methods.single {
+            it.name == "success" && it.returnType == "V" &&
+                it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;")
+        }.addInstructions(0, """
+            invoke-static {p1}, $PLACE_DETAIL_FILTER->filter(Ljava/lang/String;)Ljava/lang/String;
+            move-result-object p1
+        """.trimIndent())
     }
 }
 
@@ -51,6 +36,20 @@ val hidePlaceDetailHotelRecommendationsPatch = placeDetailCardPatch(
     filter = "hideHotels",
 )
 
+@Suppress("unused")
+val hidePlaceDetailMorePatch = placeDetailCardPatch(
+    name = "Hide Place Detail More Section",
+    description = "Hides cards in the More section, including related notes and nearby gas station recommendations.",
+    filter = "hideMore",
+)
+
+@Suppress("unused")
+val hidePlaceDetailBusinessRecommendationsPatch = placeDetailCardPatch(
+    name = "Hide Place Detail Business Recommendations",
+    description = "Hides recommendations for similar businesses on place detail pages.",
+    filter = "hideRelatedBusinesses",
+)
+
 private fun placeDetailCardPatch(name: String, description: String, filter: String) = patch(
     name = name,
     description = description,
@@ -61,6 +60,8 @@ private fun placeDetailCardPatch(name: String, description: String, filter: Stri
     dependsOn(placeDetailCardsPatch)
 
     execute {
-        enabledFilters.add(filter)
+        mutableClassDefBy(PLACE_DETAIL_FILTER).methods.single {
+            it.name == filter && it.parameterTypes.isEmpty() && it.returnType == "Z"
+        }.returnEarly(true)
     }
 }

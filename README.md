@@ -15,11 +15,11 @@
 ## 补丁列表
 
 <!-- PATCHES_START -->
-> **[v1.17.0](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.17.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**239 patches** across **12 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.18.0-dev.3](https://github.com/sjshb57/Morphe-Patches/releases/tag/v1.18.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**241 patches** across **12 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Battery Guru**](PATCHES.md#battery-guru-compaget96batteryguru) | 11 | `2.5.1.5` | [`com.paget96.batteryguru`](https://play.google.com/store/apps/details?id=com.paget96.batteryguru) |
+| 1 | [**Battery Guru**](PATCHES.md#battery-guru-compaget96batteryguru) | 11 | `2.5.1.7` | [`com.paget96.batteryguru`](https://play.google.com/store/apps/details?id=com.paget96.batteryguru) |
 | 2 | [**Geometry Dash Lite**](PATCHES.md#geometry-dash-lite-comrobtopxgeometryjumplite) | 9 | `2.2.148` | [`com.robtopx.geometryjumplite`](https://play.google.com/store/apps/details?id=com.robtopx.geometryjumplite) |
 | 3 | [**Geometry Dash Meltdown**](PATCHES.md#geometry-dash-meltdown-comrobtopxgeometrydashmeltdown) | 9 | `2.2.148` | [`com.robtopx.geometrydashmeltdown`](https://play.google.com/store/apps/details?id=com.robtopx.geometrydashmeltdown) |
 | 4 | [**Geometry Dash SubZero**](PATCHES.md#geometry-dash-subzero-comrobtopxgeometrydashsubzero) | 9 | `2.2.148` | [`com.robtopx.geometrydashsubzero`](https://play.google.com/store/apps/details?id=com.robtopx.geometrydashsubzero) |
@@ -29,7 +29,7 @@
 | 8 | [**vomic漫**](PATCHES.md#vomic漫-vomicv1) | 12 | `1.3.0` | [`vomic.v1`](https://play.google.com/store/apps/details?id=vomic.v1) |
 | 9 | [**小米音乐**](PATCHES.md#小米音乐-commiuiplayer) | 18 | `4.41.1.23-R` | [`com.miui.player`](https://play.google.com/store/apps/details?id=com.miui.player) |
 | 10 | [**微博国际版**](PATCHES.md#微博国际版-comweicointernational) | 25 | `7.0.0` | [`com.weico.international`](https://play.google.com/store/apps/details?id=com.weico.international) |
-| 11 | [**百度地图**](PATCHES.md#百度地图-combaidubaidumap) | 61 | `22.4.0` | [`com.baidu.BaiduMap`](https://play.google.com/store/apps/details?id=com.baidu.BaiduMap) |
+| 11 | [**百度地图**](PATCHES.md#百度地图-combaidubaidumap) | 63 | `22.4.0` | [`com.baidu.BaiduMap`](https://play.google.com/store/apps/details?id=com.baidu.BaiduMap) |
 | 12 | [**百度贴吧**](PATCHES.md#百度贴吧-combaidutieba) | 56 | `23.0.1.0` | [`com.baidu.tieba`](https://play.google.com/store/apps/details?id=com.baidu.tieba) |
 <!-- PATCHES_END -->
 

@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.17.0** (`main`) · **239 patches** across **12 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.18.0-dev.3** (`dev`) · **241 patches** across **12 apps** · back to [README](README.md)
 
 ---
 
 ## Battery Guru (com.paget96.batteryguru)
 
-**Supported versions:** `2.5.1.5`
+**Supported versions:** `2.5.1.7`
 
 | Patch | Details |
 |---|---|
@@ -257,8 +257,10 @@
 | **Hide Navigation Floating Ad** | Hides floating promotions on the driving route result page. |
 | **Hide Nearby Corner Badges** | Hides promotional corner badges on Nearby page grid items. |
 | **Hide Nearby Floating Ad** | Hides the bottom-right floating ad widget on the Nearby page. |
+| **Hide Place Detail Business Recommendations** | Hides recommendations for similar businesses on place detail pages. |
 | **Hide Place Detail Feed** | Hides the recommendation feed on place detail pages. |
 | **Hide Place Detail Hotel Recommendations** | Hides nearby hotel recommendations on place detail pages. |
+| **Hide Place Detail More Section** | Hides cards in the More section, including related notes and nearby gas station recommendations. |
 | **Hide Search AI Tab** | Hides the AI recommendation tab on the search results page. |
 | **Hide Search Corner Badges** | Hides promotional corner badges on the search page shortcuts. |
 | **Hide Search Detail AI Tab** | Hides the AI assistant tab on the place detail page. |
